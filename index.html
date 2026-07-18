@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saison Sportive UCAO-UUC 2026-2027 — En route pour les JUB 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:wght@400;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --pitch-ink:#071A11;
+    --turf:#1E5631;
+    --turf-2:#2A6E3F;
+    --lime:#D4FF3D;
+    --gold:#FFC53D;
+    --red:#E63946;
+    --paper:#FCFBF6;
+    --glass:rgba(252,251,246,0.06);
+    --glass-brd:rgba(252,251,246,0.14);
+    --glass-hi:rgba(252,251,246,0.12);
+    --r-lg:28px;
+    --r-md:20px;
+    --r-sm:14px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--pitch-ink);
+    color:var(--paper);
+    font-family:'Manrope', sans-serif;
+    line-height:1.55;
+    overflow-x:hidden;
+    position:relative;
+  }
+  h1,h2,h3, .display{
+    font-family:'Anton', sans-serif;
+    font-weight:400;
+    text-transform:uppercase;
+    letter-spacing:0.01em;
+    line-height:0.95;
+  }
+  .mono{font-family:'Space Mono', monospace;}
+  a{color:inherit;}
+  img{max-width:100%; display:block;}
+
+  /* ============ FIXED BACKGROUND WORLD ============ */
+  .bg-world{
+    position:fixed;
+    inset:0;
+    z-index:-4;
+    overflow:hidden;
+  }
+  .bg-photo{
+    position:absolute;
+    inset:0;
+    background-image:url("bg-stade.jpg");
+    background-size:cover;
+    background-position:center 65%;
+    filter:saturate(1.05) brightness(0.9);
+  }
+  .bg-scrim{
+    position:absolute;
+    inset:0;
+    background:
+      radial-gradient(circle at 15% 8%, rgba(212,255,61,0.08), transparent 40%),
+      radial-gradient(circle at 88% 18%, rgba(255,197,61,0.07), transparent 45%),
+      linear-gradient(180deg, rgba(7,26,17,0.88) 0%, rgba(7,26,17,0.72) 30%, rgba(7,26,17,0.93) 70%, rgba(7,26,17,0.99) 100%);
+  }
+  .glow-blob{
+    position:absolute;
+    border-radius:50%;
+    filter:blur(90px);
+    opacity:0.35;
+    animation: drift 26s ease-in-out infinite;
+  }
+  .glow-blob.b1{width:520px; height:520px; background:var(--turf); top:-160px; left:-140px; animation-delay:0s;}
+  .glow-blob.b2{width:420px; height:420px; background:var(--gold); top:30%; right:-160px; opacity:0.16; animation-delay:-8s;}
+  .glow-blob.b3{width:600px; height:600px; background:var(--lime); bottom:-260px; left:20%; opacity:0.09; animation-delay:-16s;}
+  @keyframes drift{
+    0%,100%{transform:translate(0,0) scale(1);}
+    33%{transform:translate(40px,-30px) scale(1.08);}
+    66%{transform:translate(-30px,25px) scale(0.95);}
+  }
+
+  .trophy-mark{
+    position:absolute;
+    top:6%;
+    right:-4%;
+    width:min(46vw, 640px);
+    opacity:0.16;
+    filter:drop-shadow(0 0 60px rgba(255,197,61,0.25));
+    animation: trophy-float 9s ease-in-out infinite;
+  }
+  @keyframes trophy-float{
+    0%,100%{transform:translateY(0) rotate(-2deg);}
+    50%{transform:translateY(-22px) rotate(1deg);}
+  }
+
+  .grain{
+    position:absolute; inset:0;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.4'/></svg>");
+    opacity:0.05;
+    mix-blend-mode:overlay;
+  }
+
+  .particles span{
+    position:absolute;
+    display:block;
+    border-radius:50%;
+    background:radial-gradient(circle, var(--lime), transparent 70%);
+    opacity:0.5;
+    animation: rise linear infinite;
+  }
+  @keyframes rise{
+    0%{transform:translateY(0) translateX(0); opacity:0;}
+    10%{opacity:0.6;}
+    90%{opacity:0.3;}
+    100%{transform:translateY(-110vh) translateX(30px); opacity:0;}
+  }
+
+  /* ============ reveal on scroll ============ */
+  .reveal{
+    opacity:0;
+    transform:translateY(28px);
+    transition:opacity 0.8s cubic-bezier(.2,.7,.2,1), transform 0.8s cubic-bezier(.2,.7,.2,1);
+  }
+  .reveal.is-visible{opacity:1; transform:translateY(0);}
+  .reveal-stagger.is-visible > *{opacity:1; transform:translateY(0);}
+  .reveal-stagger > *{
+    opacity:0;
+    transform:translateY(20px);
+    transition:opacity 0.7s cubic-bezier(.2,.7,.2,1), transform 0.7s cubic-bezier(.2,.7,.2,1);
+  }
+  .reveal-stagger.is-visible > *:nth-child(1){transition-delay:0.05s;}
+  .reveal-stagger.is-visible > *:nth-child(2){transition-delay:0.14s;}
+  .reveal-stagger.is-visible > *:nth-child(3){transition-delay:0.23s;}
+  .reveal-stagger.is-visible > *:nth-child(4){transition-delay:0.32s;}
+  .reveal-stagger.is-visible > *:nth-child(5){transition-delay:0.41s;}
+
+  /* ============ glass component ============ */
+  .glass{
+    background:var(--glass);
+    backdrop-filter:blur(22px) saturate(140%);
+    -webkit-backdrop-filter:blur(22px) saturate(140%);
+    border:1px solid var(--glass-brd);
+    border-radius:var(--r-lg);
+    box-shadow:0 8px 32px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.08);
+  }
+
+  /* ============ ticker ============ */
+  .ticker-wrap{
+    background:rgba(7,26,17,0.7);
+    backdrop-filter:blur(10px);
+    color:var(--lime);
+    overflow:hidden;
+    white-space:nowrap;
+    border-bottom:1px solid var(--glass-brd);
+    position:relative;
+    z-index:5;
+  }
+  .ticker{
+    display:inline-block;
+    padding:9px 0;
+    animation: ticker 24s linear infinite;
+    font-family:'Space Mono', monospace;
+    font-size:0.78rem;
+    letter-spacing:0.08em;
+  }
+  .ticker span{padding:0 1rem;}
+  .ticker .dot-sep{color:var(--gold); opacity:0.6;}
+  @keyframes ticker{0%{transform:translateX(0);} 100%{transform:translateX(-50%);}}
+
+  /* ============ hero ============ */
+  .hero{
+    position:relative;
+    min-height:100svh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    padding:8vh 6vw;
+    z-index:1;
+  }
+  .hero-inner{
+    display:grid;
+    grid-template-columns:1.15fr 0.85fr;
+    gap:3rem;
+    align-items:center;
+    max-width:1300px;
+    margin:0 auto;
+    width:100%;
+  }
+  .eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:0.5rem;
+    background:rgba(212,255,61,0.14);
+    border:1px solid rgba(212,255,61,0.4);
+    color:var(--lime);
+    font-family:'Space Mono', monospace;
+    font-weight:700;
+    font-size:0.72rem;
+    letter-spacing:0.12em;
+    padding:0.5rem 1rem;
+    border-radius:50px;
+    margin-bottom:1.6rem;
+  }
+  .hero h1{
+    font-size:clamp(2.6rem, 6vw, 5.4rem);
+    margin-bottom:0.5rem;
+    background:linear-gradient(100deg, #FCFBF6 20%, var(--lime) 55%, var(--gold) 80%);
+    -webkit-background-clip:text;
+    background-clip:text;
+    -webkit-text-fill-color:transparent;
+    background-size:200% auto;
+    animation: shine 6s linear infinite;
+  }
+  @keyframes shine{
+    0%{background-position:0% center;}
+    100%{background-position:200% center;}
+  }
+  .hero-sub{
+    font-family:'Anton', sans-serif;
+    text-transform:uppercase;
+    color:var(--gold);
+    font-size:clamp(1.1rem, 2.6vw, 1.7rem);
+    margin-bottom:1.6rem;
+  }
+  .hero-lede{
+    max-width:520px;
+    font-size:1.03rem;
+    color:rgba(252,251,246,0.78);
+    margin-bottom:2.2rem;
+  }
+  .hero-ctas{display:flex; gap:1rem; flex-wrap:wrap;}
+  .btn{
+    font-family:'Space Mono', monospace;
+    font-weight:700;
+    font-size:0.85rem;
+    letter-spacing:0.03em;
+    padding:1rem 1.7rem;
+    border-radius:50px;
+    text-decoration:none;
+    display:inline-flex;
+    align-items:center;
+    gap:0.55rem;
+    border:1px solid transparent;
+    transition:transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    position:relative;
+  }
+  .btn:hover{transform:translateY(-3px);}
+  .btn:hover .arrow{transform:translateX(3px);}
+  .arrow{display:inline-block; transition:transform 0.2s ease;}
+  .btn-primary{
+    background:linear-gradient(120deg, var(--lime), #b9e82a);
+    color:var(--pitch-ink);
+    box-shadow:0 6px 24px rgba(212,255,61,0.35);
+  }
+  .btn-primary:hover{box-shadow:0 10px 32px rgba(212,255,61,0.5);}
+  .btn-ghost{
+    background:var(--glass);
+    backdrop-filter:blur(14px);
+    color:var(--paper);
+    border-color:var(--glass-brd);
+  }
+  .btn-ghost:hover{background:rgba(252,251,246,0.12);}
+
+  .hero-collage{
+    position:relative;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:1rem;
+    perspective:1200px;
+  }
+  .hero-collage img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    border-radius:var(--r-md);
+    border:1px solid var(--glass-brd);
+    box-shadow:0 20px 50px rgba(0,0,0,0.45);
+    transition:transform 0.4s ease;
+  }
+  .hero-collage .tile{
+    border-radius:var(--r-md);
+    overflow:hidden;
+    animation: float-tile 7s ease-in-out infinite;
+  }
+  .hero-collage .tile:nth-child(1){animation-delay:0s;}
+  .hero-collage .tile:nth-child(2){animation-delay:-2s; margin-top:2.5rem;}
+  .hero-collage .tile:nth-child(3){animation-delay:-4s; margin-top:-1rem;}
+  .hero-collage .tile:nth-child(4){animation-delay:-6s; margin-top:1.5rem;}
+  .hero-collage .tile:hover img{transform:scale(1.08);}
+  @keyframes float-tile{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-14px);}
+  }
+
+  .scroll-cue{
+    position:absolute;
+    bottom:2.2rem;
+    left:50%;
+    transform:translateX(-50%);
+    font-family:'Space Mono', monospace;
+    font-size:0.7rem;
+    letter-spacing:0.15em;
+    color:rgba(252,251,246,0.5);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:0.5rem;
+  }
+  .scroll-cue .dot{
+    width:6px; height:6px; border-radius:50%;
+    background:var(--lime);
+    animation:cue-bounce 1.6s ease-in-out infinite;
+  }
+  @keyframes cue-bounce{0%,100%{transform:translateY(0); opacity:0.4;} 50%{transform:translateY(10px); opacity:1;}}
+
+  /* ============ sections ============ */
+  section{
+    padding:4.5rem 6vw;
+    position:relative;
+    z-index:1;
+  }
+  .section-inner{
+    max-width:1200px;
+    margin:0 auto;
+    padding:3rem clamp(1.6rem, 4vw, 3.2rem);
+  }
+  .section-tag{
+    display:inline-flex;
+    align-items:center;
+    gap:0.6rem;
+    font-family:'Space Mono', monospace;
+    font-size:0.75rem;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--lime);
+    margin-bottom:1rem;
+  }
+  .section-tag .chip{
+    width:13px; height:18px;
+    background:var(--gold);
+    border-radius:4px;
+    display:inline-block;
+  }
+  .section-tag.red .chip{background:var(--red);}
+  h2.title{
+    font-size:clamp(1.9rem, 4.4vw, 3.1rem);
+    color:var(--paper);
+    max-width:800px;
+    margin-bottom:1.1rem;
+  }
+  .lede{max-width:640px; color:rgba(252,251,246,0.7); font-size:1.03rem;}
+
+  /* ============ venues ============ */
+  .venue-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(260px,1fr));
+    gap:1.4rem;
+    margin-top:2.4rem;
+  }
+  .venue-card{
+    background:rgba(252,251,246,0.045);
+    border:1px solid var(--glass-brd);
+    border-radius:var(--r-md);
+    padding:2rem;
+    position:relative;
+    transition:transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+  }
+  .venue-card:hover{
+    transform:translateY(-6px);
+    background:rgba(252,251,246,0.08);
+    border-color:rgba(212,255,61,0.4);
+  }
+  .venue-card .num{
+    font-family:'Space Mono', monospace;
+    color:var(--lime);
+    font-size:0.8rem;
+    letter-spacing:0.1em;
+    display:block;
+    margin-bottom:0.8rem;
+  }
+  .venue-card h3{font-size:1.45rem; margin-bottom:0.6rem;}
+  .venue-card p{color:rgba(252,251,246,0.65); font-size:0.98rem;}
+
+  .alert-box{
+    margin-top:1.8rem;
+    background:rgba(230,57,70,0.1);
+    border:1px solid rgba(230,57,70,0.45);
+    border-radius:var(--r-md);
+    padding:1.6rem 1.8rem;
+    display:flex;
+    gap:1rem;
+    align-items:flex-start;
+    backdrop-filter:blur(10px);
+  }
+  .alert-box .icon{color:#ff8a93; line-height:1; flex-shrink:0;}
+  .alert-box strong{color:#ff8a93;}
+  .alert-box p{color:rgba(252,251,246,0.82); font-size:0.98rem;}
+
+  /* ============ ticket ============ */
+  .ticket{
+    margin-top:2.4rem;
+    display:grid;
+    grid-template-columns:1fr 240px;
+    overflow:visible;
+    position:relative;
+  }
+  .ticket-main{
+    padding:2.4rem;
+    border-right:1px dashed var(--glass-brd);
+  }
+  .ticket-side{
+    padding:2.4rem 1.6rem;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    gap:0.3rem;
+  }
+  .ticket::before, .ticket::after{
+    content:"";
+    position:absolute;
+    width:26px; height:26px;
+    background:var(--pitch-ink);
+    border-radius:50%;
+    right:216px;
+    border:1px solid var(--glass-brd);
+  }
+  .ticket::before{top:-13px;}
+  .ticket::after{bottom:-13px;}
+  .step{display:flex; gap:1rem; margin-bottom:1.6rem;}
+  .step:last-child{margin-bottom:0;}
+  .step-num{
+    font-family:'Anton', sans-serif;
+    font-size:1.8rem;
+    color:var(--lime);
+    min-width:2.4rem;
+  }
+  .step h4{font-family:'Manrope',sans-serif; font-weight:800; font-size:1.05rem; margin-bottom:0.35rem; color:var(--paper);}
+  .step p{color:rgba(252,251,246,0.65); font-size:0.95rem;}
+  .step .amount{
+    font-family:'Space Mono', monospace;
+    background:var(--gold);
+    color:var(--pitch-ink);
+    padding:0.15rem 0.55rem;
+    border-radius:50px;
+    font-weight:700;
+    white-space:normal;
+    display:inline-block;
+    line-height:1.35;
+  }
+  .ticket-side .label{
+    font-family:'Space Mono', monospace;
+    font-size:0.7rem;
+    letter-spacing:0.1em;
+    color:rgba(252,251,246,0.55);
+    text-transform:uppercase;
+  }
+  .ticket-side .big{
+    font-family:'Anton', sans-serif;
+    font-size:2.8rem;
+    color:var(--lime);
+    line-height:1;
+    margin:0.4rem 0;
+  }
+  .ticket-side .teams{font-family:'Space Mono', monospace; font-size:0.85rem; color:rgba(252,251,246,0.7);}
+  .note-inline{margin-top:1.5rem; font-size:0.9rem; color:rgba(252,251,246,0.55); font-style:italic;}
+
+  /* ============ trophies / gala ============ */
+  .trophy-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+    gap:1.1rem;
+    margin:2.4rem 0 2.8rem;
+  }
+  .trophy{
+    background:rgba(252,251,246,0.045);
+    border:1px solid var(--glass-brd);
+    border-radius:var(--r-sm);
+    padding:1.4rem 1.2rem;
+    transition:transform 0.25s ease, border-color 0.25s ease;
+  }
+  .trophy:hover{transform:translateY(-5px) scale(1.02); border-color:rgba(255,197,61,0.5);}
+  .trophy .ico{color:var(--gold); margin-bottom:0.7rem; display:block;}
+  .trophy .ico svg{width:26px; height:26px;}
+  .trophy h4{font-size:0.98rem; font-family:'Manrope',sans-serif; font-weight:700;}
+
+  .bo-panel{
+    border-radius:var(--r-md);
+    padding:2rem 2.2rem;
+    max-width:700px;
+    background:rgba(252,251,246,0.04);
+    border:1px solid var(--glass-brd);
+  }
+  .bo-panel h3{font-size:1.5rem; margin-bottom:1.4rem; color:var(--gold); font-family:'Anton',sans-serif; text-transform:uppercase;}
+  .bar-row{margin-bottom:1.1rem;}
+  .bar-row:last-child{margin-bottom:0;}
+  .bar-label{display:flex; justify-content:space-between; font-family:'Space Mono', monospace; font-size:0.82rem; margin-bottom:0.4rem;}
+  .bar-track{height:10px; background:rgba(252,251,246,0.1); border-radius:50px; overflow:hidden;}
+  .bar-fill{height:100%; border-radius:50px; background:var(--lime); width:0; transition:width 1.5s cubic-bezier(.2,.8,.2,1); box-shadow:0 0 12px rgba(212,255,61,0.6);}
+  .bar-fill.gold{background:var(--gold); box-shadow:0 0 12px rgba(255,197,61,0.6);}
+  .bar-fill.chalkfill{background:var(--paper); box-shadow:0 0 12px rgba(252,251,246,0.5);}
+
+  /* ============ contacts ============ */
+  .contact-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:1.3rem;
+    margin-top:2.4rem;
+  }
+  .contact-card{
+    background:rgba(252,251,246,0.045);
+    border:1px solid var(--glass-brd);
+    border-radius:var(--r-md);
+    padding:1.8rem;
+    position:relative;
+    transition:transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  }
+  .contact-card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 16px 40px rgba(0,0,0,0.4);
+    border-color:rgba(212,255,61,0.45);
+  }
+  .contact-card .role{
+    font-family:'Space Mono', monospace;
+    font-size:0.68rem;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--lime);
+    background:rgba(212,255,61,0.1);
+    display:inline-block;
+    padding:0.28rem 0.6rem;
+    border-radius:50px;
+    margin-bottom:0.9rem;
+  }
+  .contact-card h4{font-family:'Manrope',sans-serif; font-weight:800; font-size:1.1rem; margin-bottom:0.3rem; color:var(--paper);}
+  .contact-card .num{font-family:'Space Mono', monospace; font-size:0.95rem; color:rgba(252,251,246,0.6); margin-bottom:1.1rem; display:block;}
+  .wa-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:0.5rem;
+    background:linear-gradient(120deg, var(--turf-2), var(--turf));
+    color:var(--paper);
+    font-family:'Space Mono', monospace;
+    font-size:0.8rem;
+    font-weight:700;
+    padding:0.65rem 1.05rem;
+    border-radius:50px;
+    text-decoration:none;
+    transition:filter 0.2s ease, transform 0.2s ease;
+  }
+  .wa-btn:hover{filter:brightness(1.25); transform:translateY(-2px);}
+
+  /* ============ floating cta ============ */
+  .float-cta{
+    position:fixed;
+    bottom:1.4rem;
+    right:1.4rem;
+    z-index:50;
+    background:linear-gradient(120deg, var(--lime), #b9e82a);
+    color:var(--pitch-ink);
+    font-family:'Space Mono', monospace;
+    font-weight:700;
+    font-size:0.85rem;
+    padding:0.95rem 1.4rem;
+    border-radius:50px;
+    text-decoration:none;
+    box-shadow:0 10px 30px rgba(212,255,61,0.4);
+    display:flex;
+    align-items:center;
+    gap:0.5rem;
+    animation: pulse-cta 2.6s ease-in-out infinite;
+  }
+  @keyframes pulse-cta{
+    0%,100%{box-shadow:0 10px 30px rgba(212,255,61,0.4);}
+    50%{box-shadow:0 10px 42px rgba(212,255,61,0.7);}
+  }
+
+  footer{
+    position:relative;
+    z-index:1;
+    padding:2.5rem 6vw 3rem;
+    font-family:'Space Mono', monospace;
+    font-size:0.8rem;
+    color:rgba(252,251,246,0.5);
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:1rem;
+    border-top:1px solid var(--glass-brd);
+  }
+  footer .brand{color:var(--lime); font-weight:700;}
+
+  /* ---- anti-overflow safeguards ---- */
+  .hero-inner, .hero-collage, .venue-grid, .trophy-grid, .contact-grid,
+  .ticket, .ticket-main, .ticket-side, .step, .step > div, .bo-panel,
+  .section-inner, .hero-ctas, .bar-row{
+    min-width:0;
+  }
+  .step h4, .venue-card h3, .contact-card h4, .trophy h4{
+    overflow-wrap:break-word;
+  }
+
+  @media (max-width:900px){
+    .hero-inner{grid-template-columns:1fr; gap:2.4rem;}
+    .hero-collage{order:-1;}
+  }
+  @media (max-width:760px){
+    .ticket{grid-template-columns:1fr;}
+    .ticket-main{border-right:none; border-bottom:1px dashed var(--glass-brd);}
+    .ticket::before, .ticket::after{display:none;}
+    section{padding:3.2rem 5vw;}
+    .section-inner{padding:2.2rem 1.4rem;}
+    .trophy-mark{opacity:0.1;}
+    .hero{padding:7vh 5vw 6vh;}
+  }
+  @media (max-width:600px){
+    .hero-collage{grid-template-columns:1fr 1fr; gap:0.7rem;}
+    .hero-collage .tile{margin-top:0 !important;}
+    .hero-collage .tile:nth-child(3), .hero-collage .tile:nth-child(4){display:none;}
+    .hero-ctas{flex-direction:column; align-items:stretch;}
+    .btn{justify-content:center;}
+    .ticket-main{padding:1.8rem;}
+    .ticket-side{padding:1.8rem 1.4rem;}
+    footer{flex-direction:column; text-align:left;}
+    .float-cta{font-size:0.78rem; padding:0.8rem 1.15rem;}
+  }
+  @media (max-width:420px){
+    .eyebrow{font-size:0.65rem; padding:0.45rem 0.8rem;}
+    .hero h1{font-size:clamp(2.2rem, 11vw, 3rem);}
+    .btn{font-size:0.78rem; padding:0.9rem 1.3rem;}
+    .section-tag{font-size:0.68rem;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .ticker, .glow-blob, .trophy-mark, .hero-collage .tile, .particles span, .float-cta{animation:none;}
+    .bar-fill, .reveal, .reveal-stagger > *{transition:none;}
+  }
+
+  /* ============ FUN & FLUIDITY ADD-ONS ============ */
+
+  /* teinte dorée qui s'installe doucement sur la section Gala */
+  .gala-tint{
+    position:fixed;
+    inset:0;
+    z-index:-3;
+    pointer-events:none;
+    opacity:0;
+    transition:opacity 1.4s ease;
+    background:
+      radial-gradient(circle at 25% 20%, rgba(255,197,61,0.14), transparent 55%),
+      radial-gradient(circle at 80% 70%, rgba(255,197,61,0.08), transparent 60%);
+  }
+  .gala-tint.is-active{opacity:1;}
+
+  /* blob qui suit le curseur (desktop uniquement) */
+  .glow-blob.cursor-blob{
+    width:340px; height:340px;
+    background:var(--lime);
+    opacity:0.12;
+    animation:none;
+    transition:opacity 0.4s ease;
+    will-change:transform;
+  }
+
+  /* tilt 3D sur les cartes */
+  .venue-card, .contact-card{
+    transform-style:preserve-3d;
+    transition:transform 0.15s ease-out, border-color 0.25s ease;
+    will-change:transform;
+  }
+  .venue-card:hover, .contact-card:hover{
+    border-color:rgba(212,255,61,0.4);
+  }
+
+  /* mascotte ballon */
+  .ball-mascot{
+    position:fixed;
+    left:0; top:0;
+    width:38px; height:38px;
+    z-index:6;
+    pointer-events:none;
+    filter:drop-shadow(0 6px 10px rgba(0,0,0,0.4));
+    will-change:transform;
+  }
+  @media (max-width:760px){
+    .ball-mascot{display:none;}
+  }
+
+  /* confettis */
+  .confetti-piece{
+    position:fixed;
+    top:0; left:0;
+    width:8px; height:8px;
+    border-radius:2px;
+    pointer-events:none;
+    z-index:50;
+    will-change:transform, opacity;
+  }
+
+  /* bouton son */
+  .sound-toggle{
+    position:fixed;
+    right:1.4rem;
+    bottom:6.2rem;
+    z-index:40;
+    width:46px; height:46px;
+    border-radius:50%;
+    background:var(--glass);
+    backdrop-filter:blur(14px);
+    border:1px solid var(--glass-brd);
+    color:var(--paper);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    box-shadow:0 8px 22px rgba(0,0,0,0.35);
+    transition:transform 0.2s ease, border-color 0.2s ease;
+  }
+  .sound-toggle:hover{transform:scale(1.08); border-color:rgba(212,255,61,0.5);}
+  .sound-toggle svg{width:20px; height:20px;}
+  @media (max-width:760px){
+    .sound-toggle{right:1rem; bottom:5.6rem; width:42px; height:42px;}
+  }
+
+  .bar-pct{transition:color 0.3s ease;}
+
+  @media (prefers-reduced-motion: reduce){
+    .ball-mascot, .glow-blob.cursor-blob{display:none;}
+    .gala-tint{transition:none;}
+    .venue-card, .contact-card{transition:none;}
+  }
+</style>
+</head>
+<body>
+
+  <div class="bg-world">
+    <div class="bg-photo"></div>
+    <div class="bg-scrim"></div>
+    <div class="glow-blob b1"></div>
+    <div class="glow-blob b2"></div>
+    <div class="glow-blob b3"></div>
+    <div class="glow-blob cursor-blob" id="cursorBlob"></div>
+    <svg class="trophy-mark" viewBox="0 0 240 320" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#FFE9A8"/>
+          <stop offset="50%" stop-color="#FFC53D"/>
+          <stop offset="100%" stop-color="#B8842A"/>
+        </linearGradient>
+      </defs>
+      <path d="M60 30 H180 V70 C180 110 150 130 120 130 C90 130 60 110 60 70 Z" fill="url(#goldGrad)"/>
+      <path d="M60 40 C30 40 20 70 35 95 C45 112 65 118 78 112" stroke="url(#goldGrad)" stroke-width="10" fill="none" stroke-linecap="round"/>
+      <path d="M180 40 C210 40 220 70 205 95 C195 112 175 118 162 112" stroke="url(#goldGrad)" stroke-width="10" fill="none" stroke-linecap="round"/>
+      <rect x="110" y="130" width="20" height="60" fill="url(#goldGrad)"/>
+      <path d="M75 190 H165 L180 230 H60 Z" fill="url(#goldGrad)"/>
+      <rect x="55" y="230" width="130" height="22" rx="6" fill="url(#goldGrad)"/>
+      <rect x="40" y="252" width="160" height="16" rx="6" fill="url(#goldGrad)" opacity="0.85"/>
+    </svg>
+    <div class="grain"></div>
+    <div class="particles">
+      <span style="left:8%; width:6px; height:6px; animation-duration:12s; animation-delay:0s;"></span>
+      <span style="left:22%; width:4px; height:4px; animation-duration:16s; animation-delay:-3s;"></span>
+      <span style="left:41%; width:5px; height:5px; animation-duration:14s; animation-delay:-7s;"></span>
+      <span style="left:63%; width:7px; height:7px; animation-duration:18s; animation-delay:-2s;"></span>
+      <span style="left:78%; width:4px; height:4px; animation-duration:13s; animation-delay:-9s;"></span>
+      <span style="left:91%; width:5px; height:5px; animation-duration:17s; animation-delay:-5s;"></span>
+    </div>
+  </div>
+
+  <div class="ticker-wrap">
+    <div class="ticker mono">
+      <span>SAISON SPORTIVE UCAO-UUC 2026-2027</span>
+      <span class="dot-sep">•</span>
+      <span>EN ROUTE POUR LES JUB 2027</span>
+      <span class="dot-sep">•</span>
+      <span>INSCRIPTIONS OUVERTES — 16 ÉQUIPES ATTENDUES EN INTER-FILIÈRES</span>
+      <span class="dot-sep">•</span>
+      <span>ENTRÉE GRATUITE — CARTE D'IDENTITÉ OBLIGATOIRE</span>
+      <span class="dot-sep">•</span>
+      <span>SAISON SPORTIVE UCAO-UUC 2026-2027</span>
+      <span class="dot-sep">•</span>
+      <span>EN ROUTE POUR LES JUB 2027</span>
+      <span class="dot-sep">•</span>
+      <span>INSCRIPTIONS OUVERTES — 16 ÉQUIPES ATTENDUES EN INTER-FILIÈRES</span>
+      <span class="dot-sep">•</span>
+      <span>ENTRÉE GRATUITE — CARTE D'IDENTITÉ OBLIGATOIRE</span>
+      <span class="dot-sep">•</span>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div>
+        <span class="eyebrow">CUSA UCAO-UUC · SAISON 2026-2027</span>
+        <h1>DÉFENDS TES<br>COULEURS.</h1>
+        <div class="hero-sub">En route pour les JUB 2027</div>
+        <p class="hero-lede">La rentrée s'annonce électrique&nbsp;! <strong>Deux semaines exactement</strong> après l'arrivée des nouveaux étudiants de première année, l'UCAO-UUC vibrera au rythme de ses mythiques tournois. Que tu sois joueur d'élite ou douzième homme dans les tribunes — défends les couleurs de <em>ta filière, ton amphi, ton école</em>.</p>
+        <div class="hero-ctas">
+          <a href="https://wa.me/229158147240" target="_blank" rel="noopener" class="btn btn-primary">Inscrire mon équipe <span class="arrow">→</span></a>
+          <a href="#contacts" class="btn btn-ghost">Voir les contacts</a>
+        </div>
+      </div>
+      <div class="hero-collage">
+        <div class="tile"><img src="hero-tile-1.jpg" alt="Célébration après un but" width="600" height="800"></div>
+        <div class="tile"><img src="hero-tile-2.jpg" alt="Équipe en rouge avant match" width="600" height="800"></div>
+        <div class="tile"><img src="hero-tile-3.jpg" alt="Joueurs en maillots jaune fluo" width="600" height="800" loading="lazy"></div>
+        <div class="tile"><img src="hero-tile-4.jpg" alt="Équipe en jaune posant pour la photo" width="600" height="800" loading="lazy"></div>
+      </div>
+    </div>
+    <div class="scroll-cue"><span>SCROLL</span><span class="dot"></span></div>
+  </header>
+
+  <section id="contexte">
+    <div class="section-inner glass reveal">
+      <span class="section-tag"><span class="chip"></span>Le contexte</span>
+      <h2 class="title">Un enjeu colossal cette année</h2>
+      <div class="lede" style="color:rgba(252,251,246,0.78); max-width:720px;">
+        <p style="margin-bottom:1rem;">La <strong style="color:var(--lime);">CUSA UCAO-UUC</strong> lance officiellement les hostilités pour cette nouvelle année académique. Chers étudiants, athlètes, passionnés du ballon rond et fervents supporters — cette saison n'est pas une saison comme les autres. L'enjeu est colossal.</p>
+        <p>Nous préparons activement les <strong style="color:var(--gold);">Jeux Universitaires du Bénin (JUB) 2027</strong>. Chaque match compte, chaque filière, chaque amphi, chaque école aura l'occasion de défendre ses couleurs sur le terrain.</p>
+      </div>
+      <p class="note-inline">⏱ Coup d'envoi : <strong>2 semaines exactement</strong> après l'arrivée des étudiants de L1 — reste connecté pour l'annonce officielle.</p>
+    </div>
+  </section>
+
+  <section id="venues">
+    <div class="section-inner glass reveal">
+      <span class="section-tag"><span class="chip"></span>Les théâtres de vos exploits</span>
+      <h2 class="title">Deux arènes mythiques</h2>
+      <p class="lede">Les rencontres se dérouleront sur nos deux terrains habituels du campus.</p>
+      <div class="venue-grid reveal-stagger">
+        <div class="venue-card">
+          <span class="num">ARÈNE 01</span>
+          <h3>Terrain Père au Piais</h3>
+          <p>Terrain historique du campus, théâtre de chocs épiques. Un cadre mythique pour écrire de nouveaux chapitres de l'histoire sportive de l'UCAO.</p>
+        </div>
+        <div class="venue-card">
+          <span class="num">ARÈNE 02</span>
+          <h3>Gazon synthétique Bicentenaire</h3>
+          <p>Gazon synthétique de dernière génération — vitesse, glissés et frappes lourdes garantis. Le spectacle sera au rendez-vous du début à la fin.</p>
+        </div>
+      </div>
+      <div class="alert-box">
+        <span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 L22 20 H2 Z"/><line x1="12" y1="9" x2="12" y2="14"/><circle cx="12" cy="17" r="0.9" fill="currentColor" stroke="none"/></svg></span>
+        <p><strong>Alerte sécurité & accès :</strong> l'entrée est totalement gratuite pour les spectateurs, mais l'accès aux stades se fera strictement sur présentation de la carte d'identité (universitaire ou nationale). Pas de carte, pas de match !</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="inscriptions">
+    <div class="section-inner glass reveal">
+      <span class="section-tag"><span class="chip"></span>Guide des inscriptions</span>
+      <h2 class="title">Deviens une légende</h2>
+      <p class="lede">Pour participer, l'organisation a mis en place deux étapes distinctes.</p>
+
+      <div class="ticket glass" style="margin-top:2.2rem; background:rgba(252,251,246,0.03);">
+        <div class="ticket-main">
+          <div class="step">
+            <div class="step-num mono">01</div>
+            <div>
+              <h4>Frais de dossier <span class="amount">2 000 FCFA</span> / équipe</h4>
+              <p>Ce montant est obligatoire dès le départ. Il prend en compte vos photos d'identité officielles et la création des affiches de présentation de chaque équipe.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num mono">02</div>
+            <div>
+              <h4>Frais de participation <span class="amount">à retirer auprès du comité</span></h4>
+              <p>Le montant exact et les modalités te seront communiqués directement par le comité d'organisation au moment du retrait de ta fiche d'inscription.</p>
+            </div>
+          </div>
+          <p class="note-inline">Ne perds pas de temps, surtout pour les 16 équipes de l'Inter-Filières ! Rapproche-toi immédiatement des membres du comité pour retirer ta fiche d'inscription.</p>
+        </div>
+        <div class="ticket-side">
+          <span class="label">Inter-Filières</span>
+          <div class="big" id="teamCount">0</div>
+          <span class="teams">équipes attendues</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="gala">
+    <div class="section-inner glass reveal">
+      <span class="section-tag"><span class="chip"></span>Le graal</span>
+      <h2 class="title">Cérémonie du Ballon d'Or UCAO-UUC</h2>
+      <p class="lede">Tes performances durant ces tournois écriront l'histoire. Lors du grand Gala de fin d'année, les meilleurs d'entre vous seront couronnés devant toute l'université.</p>
+
+      <div class="trophy-grid reveal-stagger">
+        <div class="trophy"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0V4Z"/><path d="M8 5H5a3 3 0 0 0 3 5"/><path d="M16 5h3a3 3 0 0 1-3 5"/><path d="M10 15h4"/><path d="M12 12v6"/><path d="M9 20h6"/></svg></span><h4>Meilleur joueur</h4></div>
+        <div class="trophy"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7.5 15.5 10 14 14H10L8.5 10 12 7.5Z"/><path d="M12 3v4.5M12 20.5V16M4.6 8.3 8.5 10M15.5 10l3.9-1.7M8 14l-3 4.2M16 14l3 4.2"/></svg></span><h4>Meilleur buteur (par compétition)</h4></div>
+        <div class="trophy"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11V6a2 2 0 0 1 4 0v3M11 9V5a2 2 0 0 1 4 0v4M15 9.5V6a2 2 0 0 1 4 0v7c0 3.5-2.5 6-6 6H11c-2 0-3-1-4-2.5L4 12c-.6-.9-.3-2 .7-2.3 .7-.2 1.4 0 1.9.6L8 12"/></svg></span><h4>Meilleur gardien</h4></div>
+        <div class="trophy"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3.5 14.5 9l6 .8-4.3 4 1 6-5.2-2.8-5.2 2.8 1-6-4.3-4 6-.8L12 3.5Z"/></svg></span><h4>Équipe type (11 du campus)</h4></div>
+        <div class="trophy"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 20.5S3.5 15.2 3.5 9.3C3.5 6.4 5.8 4.5 8.3 4.5c1.5 0 2.9.8 3.7 2 .8-1.2 2.2-2 3.7-2 2.5 0 4.8 1.9 4.8 4.8 0 5.9-8.5 11.2-8.5 11.2Z"/></svg></span><h4>Prix Coup de Cœur</h4></div>
+      </div>
+
+      <div class="bo-panel">
+        <h3>Ballon d'Or (BO) — comment le vainqueur est élu</h3>
+        <div class="bar-row">
+          <div class="bar-label"><span>Performances sur le terrain</span><span class="bar-pct" data-w="50">0%</span></div>
+          <div class="bar-track"><div class="bar-fill" data-w="50"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label"><span>Vote des arbitres & experts</span><span class="bar-pct" data-w="30">0%</span></div>
+          <div class="bar-track"><div class="bar-fill gold" data-w="30"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label"><span>Vote en ligne des étudiants & supporters</span><span class="bar-pct" data-w="20">0%</span></div>
+          <div class="bar-track"><div class="bar-fill chalkfill" data-w="20"></div></div>
+        </div>
+      </div>
+
+      <div class="reveal" style="margin-top:2.4rem; background:linear-gradient(120deg,rgba(212,255,61,0.07),rgba(255,197,61,0.06)); border:1px solid rgba(212,255,61,0.25); border-radius:var(--r-md); padding:2rem 2.2rem; display:flex; align-items:center; gap:1.8rem; flex-wrap:wrap;">
+        <div style="flex:1; min-width:220px;">
+          <div style="font-family:'Space Mono',monospace; font-size:0.72rem; letter-spacing:0.12em; color:var(--lime); margin-bottom:0.5rem; text-transform:uppercase;">Vote en ligne</div>
+          <h3 style="font-size:1.3rem; margin-bottom:0.5rem;">20% du Ballon d'Or, c'est <em>toi</em> qui décides</h3>
+          <p style="color:rgba(252,251,246,0.65); font-size:0.95rem; max-width:520px;">Les arbitres et experts votent à 30%. Ses performances pèsent 50%. Mais ce sont les <strong style="color:var(--paper);">étudiants et supporters</strong> qui font la différence finale. Ton vote compte.</p>
+        </div>
+        <div style="flex-shrink:0; text-align:center;">
+          <div style="font-family:'Anton',sans-serif; font-size:3.5rem; color:var(--gold); line-height:1;">20%</div>
+          <div style="font-family:'Space Mono',monospace; font-size:0.75rem; color:rgba(252,251,246,0.55);">ton pouvoir</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacts">
+    <div class="section-inner glass reveal">
+      <span class="section-tag"><span class="chip"></span>Comment inscrire ton équipe</span>
+      <h2 class="title">Contacts inscriptions & infos</h2>
+      <p class="lede">Rapproche-toi <strong>immédiatement</strong> des membres du comité pour retirer ta fiche d'inscription — surtout pour les <strong>16 équipes</strong> de l'Inter-Filières&nbsp;! Les places sont limitées, ne tarde pas.</p>
+
+      <div class="contact-grid reveal-stagger">
+        <div class="contact-card">
+          <span class="role">Com & Mobilisation</span>
+          <h4>M. HOUNGAVOU Géofroy</h4>
+          <span class="num">01 58 14 72 40</span>
+          <a class="wa-btn" href="https://wa.me/229158147240" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-8.9 8.4 8.5 8.5 0 0 1-3.8-.9L3 20l1.1-5.1a8.4 8.4 0 1 1 16.9-3.4Z"/></svg> WhatsApp</a>
+        </div>
+        <div class="contact-card">
+          <span class="role">Suivi des équipes</span>
+          <h4>M. GANAME Malick</h4>
+          <span class="num">01 55 00 27 32</span>
+          <a class="wa-btn" href="https://wa.me/229155002732" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-8.9 8.4 8.5 8.5 0 0 1-3.8-.9L3 20l1.1-5.1a8.4 8.4 0 1 1 16.9-3.4Z"/></svg> WhatsApp</a>
+        </div>
+        <div class="contact-card">
+          <span class="role">Chargé des finances</span>
+          <h4>M. METANGNI Spero</h4>
+          <span class="num">01 43 88 47 15</span>
+          <a class="wa-btn" href="https://wa.me/229143884715" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-8.9 8.4 8.5 8.5 0 0 1-3.8-.9L3 20l1.1-5.1a8.4 8.4 0 1 1 16.9-3.4Z"/></svg> WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="gala-tint" id="galaTint"></div>
+
+  <svg class="ball-mascot" id="ballMascot" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <circle cx="50" cy="50" r="46" fill="#FCFBF6" stroke="#071A11" stroke-width="3"/>
+    <polygon points="50,28 63,38 58,54 42,54 37,38" fill="#071A11"/>
+    <path d="M50,28 L50,10 M63,38 L80,28 M58,54 L68,72 M42,54 L32,72 M37,38 L20,28" stroke="#071A11" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M50,10 A46,46 0 0,1 80,28" stroke="#071A11" stroke-width="2.5" fill="none"/>
+    <path d="M80,28 A46,46 0 0,1 68,72" stroke="#071A11" stroke-width="2.5" fill="none"/>
+    <path d="M68,72 A46,46 0 0,1 32,72" stroke="#071A11" stroke-width="2.5" fill="none"/>
+    <path d="M32,72 A46,46 0 0,1 20,28" stroke="#071A11" stroke-width="2.5" fill="none"/>
+    <path d="M20,28 A46,46 0 0,1 50,10" stroke="#071A11" stroke-width="2.5" fill="none"/>
+  </svg>
+
+  <button class="sound-toggle" id="soundToggle" type="button" aria-label="Activer ou couper le son" title="Son">
+    <svg id="soundIconOn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a9 9 0 0 1 0 12"/></svg>
+    <svg id="soundIconOff" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><line x1="16" y1="9" x2="22" y2="15"/><line x1="22" y1="9" x2="16" y2="15"/></svg>
+  </button>
+
+  <a href="https://wa.me/229158147240" target="_blank" rel="noopener" class="float-cta" id="floatCta">S'inscrire <span class="arrow">→</span></a>
+
+  <footer>
+    <span><span class="brand">CUSA UCAO-UUC</span> — Saison Sportive 2026-2027</span>
+    <span>Préparez vos crampons, affûtez vos stratégies. Que le meilleur gagne !</span>
+  </footer>
+
+<script>
+  // scroll reveal
+  const revealObs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.classList.add('is-visible');
+        revealObs.unobserve(e.target);
+      }
+    });
+  }, {threshold:0.15});
+  document.querySelectorAll('.reveal, .reveal-stagger').forEach(el=>revealObs.observe(el));
+
+  // bars + team counter (only once, triggered by gala/inscription panels)
+  const barObs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.querySelectorAll('.bar-fill').forEach(bar=>{ bar.style.width = bar.dataset.w + '%'; });
+        e.target.querySelectorAll('.bar-pct').forEach(pct=>{
+          const target = parseInt(pct.dataset.w, 10);
+          let n = 0;
+          const step = ()=>{
+            n += 1;
+            pct.textContent = n + '%';
+            if(n < target) requestAnimationFrame(step);
+          };
+          if(prefersReducedMotion){ pct.textContent = target + '%'; } else { step(); }
+        });
+        barObs.unobserve(e.target);
+      }
+    });
+  }, {threshold:0.3});
+  document.querySelectorAll('.bo-panel').forEach(p=>barObs.observe(p));
+
+  const countEl = document.getElementById('teamCount');
+  const countObs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        let n = 0; const target = 16;
+        const step = ()=>{
+          n += 1;
+          countEl.textContent = n;
+          if(n < target) requestAnimationFrame(step);
+        };
+        step();
+        countObs.unobserve(e.target);
+      }
+    });
+  }, {threshold:0.5});
+  if(countEl) countObs.observe(countEl);
+
+  /* ============ FUN & FLUIDITY ADD-ONS ============ */
+
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isHoverCapable = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const isMobile = window.matchMedia('(max-width: 760px)').matches;
+
+  // --- 1) Parallax léger sur la photo de fond ---
+  if(!prefersReducedMotion){
+    const bgPhoto = document.querySelector('.bg-photo');
+    let ticking = false;
+    window.addEventListener('scroll', ()=>{
+      if(!ticking){
+        requestAnimationFrame(()=>{
+          const y = window.scrollY * 0.12;
+          if(bgPhoto) bgPhoto.style.transform = `translateY(${y}px) scale(1.06)`;
+          ticking = false;
+        });
+        ticking = true;
+      }
+    }, {passive:true});
+  }
+
+  // --- 2) Blob qui suit le curseur (desktop uniquement) ---
+  if(!prefersReducedMotion && isHoverCapable){
+    const cursorBlob = document.getElementById('cursorBlob');
+    if(cursorBlob){
+      let cbX = window.innerWidth/2, cbY = window.innerHeight/2;
+      let targetX = cbX, targetY = cbY;
+      window.addEventListener('mousemove', (e)=>{
+        targetX = e.clientX; targetY = e.clientY;
+      }, {passive:true});
+      const animateBlob = ()=>{
+        cbX += (targetX - cbX) * 0.06;
+        cbY += (targetY - cbY) * 0.06;
+        cursorBlob.style.transform = `translate(${cbX - 170}px, ${cbY - 170}px)`;
+        requestAnimationFrame(animateBlob);
+      };
+      animateBlob();
+    }
+  }
+
+  // --- 3) Teinte dorée progressive sur la section Gala ---
+  const galaTint = document.getElementById('galaTint');
+  const galaSection = document.getElementById('gala');
+  if(galaTint && galaSection){
+    const galaTintObs = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        galaTint.classList.toggle('is-active', e.isIntersecting);
+      });
+    }, {threshold:0.25});
+    galaTintObs.observe(galaSection);
+  }
+
+  // --- 4) Mascotte ballon qui rebondit ---
+  if(!prefersReducedMotion && !isMobile){
+    const ball = document.getElementById('ballMascot');
+    if(ball){
+      const size = 38;
+      let bx = 60, by = window.innerHeight - size - 40;
+      let vx = 1.6, vy = -2.4;
+      const gravity = 0.16;
+      let rotation = 0;
+      const step = ()=>{
+        vy += gravity;
+        bx += vx; by += vy;
+        const maxX = window.innerWidth - size - 16;
+        const maxY = window.innerHeight - size - 16;
+        if(bx <= 8){ bx = 8; vx *= -0.92; }
+        if(bx >= maxX){ bx = maxX; vx *= -0.92; }
+        if(by >= maxY){ by = maxY; vy *= -0.72; if(Math.abs(vy) < 1) vy = -4 - Math.random()*2; }
+        if(by <= 8){ by = 8; vy *= -0.6; }
+        rotation += vx * 2.2;
+        ball.style.transform = `translate(${bx}px, ${by}px) rotate(${rotation}deg)`;
+        requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }
+  }
+
+  // --- 5) Tilt 3D sur les cartes ---
+  if(!prefersReducedMotion && isHoverCapable){
+    document.querySelectorAll('.venue-card, .contact-card').forEach(card=>{
+      card.addEventListener('mousemove', (e)=>{
+        const r = card.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width - 0.5;
+        const py = (e.clientY - r.top) / r.height - 0.5;
+        card.style.transform = `perspective(700px) rotateX(${(-py*8).toFixed(2)}deg) rotateY(${(px*8).toFixed(2)}deg) translateY(-4px)`;
+      });
+      card.addEventListener('mouseleave', ()=>{
+        card.style.transform = '';
+      });
+    });
+  }
+
+  // --- 6) Son : petit synthé Web Audio + bouton mute (préférence mémorisée) ---
+  let audioCtx = null;
+  let soundOn = localStorage.getItem('cusaSoundOn') !== 'off';
+  const soundToggle = document.getElementById('soundToggle');
+  const iconOn = document.getElementById('soundIconOn');
+  const iconOff = document.getElementById('soundIconOff');
+  const refreshSoundIcon = ()=>{
+    if(iconOn) iconOn.style.display = soundOn ? 'block' : 'none';
+    if(iconOff) iconOff.style.display = soundOn ? 'none' : 'block';
+  };
+  refreshSoundIcon();
+  if(soundToggle){
+    soundToggle.addEventListener('click', ()=>{
+      soundOn = !soundOn;
+      localStorage.setItem('cusaSoundOn', soundOn ? 'on' : 'off');
+      refreshSoundIcon();
+    });
+  }
+  function playWhistle(){
+    if(!soundOn) return;
+    try{
+      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(1200, now);
+      osc.frequency.linearRampToValueAtTime(1800, now + 0.12);
+      osc.frequency.linearRampToValueAtTime(1400, now + 0.28);
+      gain.gain.setValueAtTime(0, now);
+      gain.gain.linearRampToValueAtTime(0.18, now + 0.03);
+      gain.gain.linearRampToValueAtTime(0, now + 0.3);
+      osc.connect(gain).connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.32);
+    }catch(err){ /* audio non disponible, on ignore */ }
+  }
+
+  // --- 7) Confettis au clic sur les CTA WhatsApp ---
+  const confettiColors = ['#D4FF3D', '#FFC53D', '#FCFBF6', '#E63946'];
+  function burstConfetti(x, y){
+    if(prefersReducedMotion) return;
+    const count = 22;
+    for(let i=0; i<count; i++){
+      const piece = document.createElement('div');
+      piece.className = 'confetti-piece';
+      piece.style.background = confettiColors[i % confettiColors.length];
+      piece.style.left = x + 'px';
+      piece.style.top = y + 'px';
+      document.body.appendChild(piece);
+      const angle = (Math.random() * Math.PI * 2);
+      const dist = 60 + Math.random() * 120;
+      const dx = Math.cos(angle) * dist;
+      const dy = Math.sin(angle) * dist - 40;
+      const rot = (Math.random() - 0.5) * 600;
+      const duration = 700 + Math.random() * 500;
+      piece.animate([
+        { transform: 'translate(0,0) rotate(0deg)', opacity: 1 },
+        { transform: `translate(${dx}px, ${dy + 160}px) rotate(${rot}deg)`, opacity: 0 }
+      ], { duration, easing: 'cubic-bezier(.2,.7,.2,1)', fill:'forwards' });
+      setTimeout(()=>piece.remove(), duration + 50);
+    }
+  }
+  document.querySelectorAll('.wa-btn, .float-cta').forEach(link=>{
+    link.addEventListener('click', (e)=>{
+      const href = link.getAttribute('href');
+      playWhistle();
+      if(prefersReducedMotion){ return; } // laisser le lien suivre son cours normal
+      e.preventDefault();
+      const r = link.getBoundingClientRect();
+      burstConfetti(r.left + r.width/2, r.top + r.height/2);
+      setTimeout(()=>{ window.open(href, '_blank', 'noopener'); }, 380);
+    });
+  });
+</script>
+
+</body>
+</html>
